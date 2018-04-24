@@ -12,15 +12,6 @@ account:
   you will need them to load data into your elastic search cluster
 * follow the instructions to create a cluster
 
-password: (for example 7i8A5YOHOkbtMUCk0OxuZO0x)
-cloud-id: 50e676:dXMtZWFzdC0xLmF3cy5mb3VuZC5pbyQ1MGU2NzY1Mjk5M2M3YWFhNzIxMWM5MGJmMjU4MTgzNyRlMjY4NmYwODg5ZTk2M2U2ZjRhMTA2ZjRkZGU5M2M4ZQ==
-
-user: elastic
-
-elasticsearch endpoint: 
-
-https://50e67652993c7aaa7211c90bf2581837.us-east-1.aws.found.io:9243
-
 ## Loading event data into elastic search
 
 We will be logstash(see https://www.elastic.co/products/logstash) to load data into elasticsearch.
@@ -35,10 +26,10 @@ are for using the york server(although the steps would be very similar on you pe
    >> wget  https://raw.githubusercontent.com/LeotisBuchanan/yorkuniv/master/elasticsearch-and- 
    kibana/configs/logstash/events-logstash.config
    
-2. Create a folder called events_data, Copy your events data into events_data folder. 
+2. Create a folder called events_data, copy your events data into events_data folder. 
 
-3. Using nano, open the file events-logstash.config file using the following command: 
-   nano events-logstash.config 
+3. Using nano, open the events-logstash.config file using the following command: 
+           >> nano events-logstash.config 
 4. Update the following section in the config file
 
            input {
@@ -68,9 +59,9 @@ are for using the york server(although the steps would be very similar on you pe
 
                     }
 
-Change the hosts value to the url of the elastic cloud instance you created, also update the password to the password for your cloud instance.
+Change the hosts value to the endpoint url of the elastic cloud instance you created, also update the password to the password for your cloud instance.
 
-Make sure  you save the file. 
+Make sure you save the file. 
 
 7.  You are now ready to load the data into your cloud instance. 
 
@@ -80,4 +71,11 @@ Make sure  you save the file.
 
 Make sure you are in the same folder as the events-logstash.config
 
-9. 
+9. Please note, by default logstash will wait for more data after it is done processing the file.  You can safely close the process with CTRL + C once it has reached the end of the file.  It also keeps track of what data has already been processed so if you run it against the same file twice it will only load new data.  It won't load the same data twice unless you choose a different "path.data" or delete the sincedb records in that folder. 
+
+## Loading the cameocodes or mentions. 
+
+Repeat the above instructions to load the cameocodes or mentions data in your cloud instance. 
+The respective config files can be found here: 
+
+[Logstash Configs](https://github.com/LeotisBuchanan/yorkuniv/tree/master/elasticsearch-and-
