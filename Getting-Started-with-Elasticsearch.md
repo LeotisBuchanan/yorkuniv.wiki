@@ -49,7 +49,35 @@ are for using the york server(although the steps would be very similar on you pe
                     }
 
             } 
-5. Currently the __path is set to the data on my computer, change the path so that it points to the events_data 
+5. Currently the _path_ is set to the data on my computer, change the path so that it points to the events_data 
    folder you just created. 
 
-6.  
+6. Next update the output section of the config file:
+
+   output {
+
+                        elasticsearch {
+                        hosts => "https://bbae3e2c87ebad52797057e4bf867ab7.us-central1.gcp.cloud.es.io:9243"
+                        user => "elastic"
+                        password => "32JDIr5lFONFUsCF0RQAOVwG"
+                        index => "events"
+                        
+                        }
+
+                    stdout{}
+
+                    }
+
+Change the hosts value to the url of the elastic cloud instance you created, also update the password to the password for your cloud instance.
+
+Make sure  you save the file. 
+
+7.  You are now ready to load the data into your cloud instance. 
+
+8. Start logstash by running the following command at the terminal: 
+
+   >> logstash -f events-logstash.config --path.data ~/Data/logstash
+
+Make sure you are in the same folder as the events-logstash.config
+
+9. 
