@@ -26,7 +26,11 @@ are for using the york server(although the steps would be very similar on you pe
    >> wget  https://raw.githubusercontent.com/LeotisBuchanan/yorkuniv/master/elasticsearch-and- 
    kibana/configs/logstash/events-logstash.config
    
-2. Create a folder called events_data, copy your events data into events_data folder. 
+2. Create a folder called events_data, copy your events data into events_data folder.
+   - you can download sample data from here: http://data.gdeltproject.org/gdeltv2/20180428020000.export.CSV.zip. 
+   - using the following command
+     - wget http://data.gdeltproject.org/gdeltv2/20180428020000.export.CSV.zip
+     - unzip the file and rename it to events.csv 
 
 3. Using nano, open the events-logstash.config file using the following command: 
            >> nano events-logstash.config 
