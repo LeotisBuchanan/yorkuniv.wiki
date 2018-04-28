@@ -2,6 +2,8 @@
 
 ### All OS
 
+- Install Postman: go here https://www.getpostman.com/
+
 For this part of the course we will be using the cloud version of elasticsearch: 
 In order to access the elastic search in the cloud browse to here and create an 
 account:
