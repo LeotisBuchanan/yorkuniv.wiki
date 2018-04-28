@@ -77,6 +77,67 @@ Make sure you are in the same folder as the events-logstash.config
 
 9. Please note, by default logstash will wait for more data after it is done processing the file.  You can safely close the process with CTRL + C once it has reached the end of the file.  It also keeps track of what data has already been processed so if you run it against the same file twice it will only load new data.  It won't load the same data twice unless you choose a different "path.data" or delete the sincedb records in that folder. 
 
+## Creating and index in kibana
+
+1. Browse to the kibana application. The link to the kibana application can be found in endpoints section of your elastic cloud instance.
+
+2. Click the discover link in the kibana interface
+
+3. Create and index call events
+
+## Searching Your indexed data
+
+### Reference:
+1. https://www.elastic.co/guide/en/elasticsearch/reference/current/_executing_searches.html
+
+We will perform all the searches in dev tools section of kibans
+
+The search API allows you to execute a search query and get back search hits that match the query. The query can either be provided using a simple query string as a parameter, or using a request body.
+
+URI Search: 
+
+   GET events/_search?q=actor1type1code:CRM
+
+Request body Search:
+
+The search request can be executed with a search DSL(domain specific language), 
+which includes the Query DSL,see
+[DSL](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html)
+
+Example: 
+This query will return all the documents in events index.
+
+GET /events/_search
+{
+  "query": { "match_all": {} }
+}
+
+
+GET /events/_search
+{
+  "query": { "match_all": {} },
+  "size": 1
+}
+
+GET /events/_search
+{
+  "query": { "match_all": {} },
+  "from": 10,
+  "size": 10
+}
+
+GET /events/_search
+{
+  "query": { "match_all": {} },
+  "_source": ["actor1type1code"]
+}
+
+GET /events/_search
+{
+  "query": { "match_all": {} },
+  "_source": ["actor1type1code","actor2geo_adm1code"]
+}
+
 ## Loading the cameocodes or mentions. 
 
 Repeat the above instructions to load the cameocodes or mentions data in your cloud instance. 
