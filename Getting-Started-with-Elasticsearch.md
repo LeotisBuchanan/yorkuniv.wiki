@@ -2,6 +2,8 @@
 
 ### All OS
 
+https://github.com/LeotisBuchanan/yorkuniv/wiki/Getting-Started-with-Elasticsearch
+
 - Install Postman: go here https://www.getpostman.com/
 
 For this part of the course we will be using the cloud version of elasticsearch: 
