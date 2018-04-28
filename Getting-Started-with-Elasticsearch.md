@@ -107,37 +107,58 @@ which includes the Query DSL,see
 Example: 
 This query will return all the documents in events index.
 
+       GET /events/_search
+       {
+         "query": { "match_all": {} }
+       }
+
+
+      GET /events/_search
+      {
+        "query": { "match_all": {} },
+        "size": 1
+      }
+
+     GET /events/_search
+     {
+       "query": { "match_all": {} },
+       "from": 10,
+       "size": 10
+     }
+
+    GET /events/_search
+    {
+      "query": { "match_all": {} },
+      "_source": ["actor1type1code"]
+    }
+
+   GET /events/_search
+   {
+      "query": { "match_all": {} },
+      "_source": ["actor1type1code","actor2geo_adm1code"]
+   }
+
+## Filtering Results
+
+This example uses a bool query to return all events with goldsteinscale between 0 and 3, inclusive. In other words, we want to find events  with a goldsteinscale that is greater than or equal to 0 and less than or equal to 3
+```json
 GET /events/_search
 {
-  "query": { "match_all": {} }
+  "query": {
+    "bool": {
+      "must": { "match_all": {} },
+      "filter": {
+        "range": {
+          "balance": {
+            "gte": 0,
+            "lte": 3
+          }
+        }
+      }
+    }
+  }
 }
-
-
-GET /events/_search
-{
-  "query": { "match_all": {} },
-  "size": 1
-}
-
-GET /events/_search
-{
-  "query": { "match_all": {} },
-  "from": 10,
-  "size": 10
-}
-
-GET /events/_search
-{
-  "query": { "match_all": {} },
-  "_source": ["actor1type1code"]
-}
-
-GET /events/_search
-{
-  "query": { "match_all": {} },
-  "_source": ["actor1type1code","actor2geo_adm1code"]
-}
-
+```
 ## Loading the cameocodes or mentions. 
 
 Repeat the above instructions to load the cameocodes or mentions data in your cloud instance. 
