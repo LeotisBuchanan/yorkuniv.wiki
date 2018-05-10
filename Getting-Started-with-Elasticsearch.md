@@ -18,7 +18,7 @@ account:
 
 ## Loading event data into elastic search
 
-We will be logstash(see https://www.elastic.co/products/logstash) to load data into elasticsearch.
+We will be using logstash(see https://www.elastic.co/products/logstash) to load data into elasticsearch.
 You can install logstash on your local computer or use the installation on York server. These instructions 
 are for using the york server(although the steps would be very similar on you personal computer). 
 
