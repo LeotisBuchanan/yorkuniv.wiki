@@ -1,3 +1,6 @@
+url: https://4d07554850c1408fa6c351e2d48770ce.us-east-1.aws.found.io:9243
+password: 0Zx8QStdDG4wQUauNiE9HQ4a
+
 ## Installing elastic search
 
 ### All OS
@@ -11,7 +14,7 @@ In order to access the elastic search in the cloud browse to here and create an
 account:
  
 * https://www.elastic.co/cloud/as-a-service?elektra=home&storm=banner
-https://4d07554850c1408fa6c351e2d48770ce//0Zx8QStdDG4wQUauNiE9HQ4a//.us-east-1.aws.found.io:9243
+https://4d07554850c1408fa6c351e2d48770ce.us-east-1.aws.found.io:9243
 0Zx8QStdDG4wQUauNiE9HQ4a
 
 * After you have signed up for the 14 day trial make sure you make a note of the following 
